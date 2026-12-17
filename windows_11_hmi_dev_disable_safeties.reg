@@ -1,0 +1,25 @@
+Windows Registry Editor Version 5.00
+
+; ============================================================
+; Windows 11 - Developer workstation / HMI configuration
+; SAFETY TRADE-OFFS
+; ============================================================
+;
+; Sacrifices some safety for responsiveness / automation.
+; Intended for dedicated development and industrial HMI PCs only.
+; Use with care!
+;
+; Import as Administrator.
+; Sign out or reboot after applying.
+;
+; See also: windows_11_hmi_dev_ui_tweaks.reg
+; ============================================================
+
+; Do not prompt administrators for elevation (UAC consent prompt off).
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System]
+"ConsentPromptBehaviorAdmin"=dword:00000000
+
+; Disable notification center.
+; Note: this also hides security warnings (e.g. Defender / firewall turned off).
+[HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\Explorer]
+"DisableNotificationCenter"=dword:00000001

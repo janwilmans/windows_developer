@@ -1,0 +1,101 @@
+Windows Registry Editor Version 5.00
+
+; ============================================================
+; Windows 11 - Developer workstation / HMI configuration
+; PRODUCTIVITY AND UI TWEAKS
+; ============================================================
+;
+; Intended for dedicated development and industrial HMI PCs.
+; Contains no security trade-offs.
+;
+; Import as Administrator (some keys are under HKEY_LOCAL_MACHINE).
+; Sign out or reboot after applying.
+;
+; See also: windows_11_hmi_dev_disable_safeties.reg
+; ============================================================
+
+; ============================================================
+; DEVELOPER PRODUCTIVITY
+; ============================================================
+
+; Local application crash dumps.
+; Create C:\CrashDumps separately and grant write permissions.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps]
+"DumpFolder"="C:\\CrashDumps"
+"DumpType"=dword:00000001
+"DumpCount"=dword:0000000a
+
+; Disable Windows Error Reporting submissions.
+; LocalDumps remains independently configurable.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting]
+"Disabled"=dword:00000001
+
+; Run MSVC compiler below normal priority.
+; Allows interactive applications to remain responsive.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\cl.exe\PerfOptions]
+"CpuPriorityClass"=dword:00000005
+
+; ============================================================
+; EXPLORER AND WORKFLOW
+; ============================================================
+
+; Always show file extensions.
+; Left-align taskbar.
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced]
+"HideFileExt"=dword:00000000
+"TaskbarAl"=dword:00000000
+
+; Restore classic (full) context menus, removes 'Show more options'.
+; Requires Explorer restart or sign out.
+[HKEY_CURRENT_USER\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32]
+@=""
+
+; Disable automatic additions to Quick Access / Explorer Home.
+; Particularly useful for intermittently available network shares.
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer]
+"ShowRecent"=dword:00000000
+
+; Remove search icon from taskbar.
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Search]
+"SearchboxTaskbarMode"=dword:00000000
+
+; ============================================================
+; VISUAL EFFECTS AND HMI RESPONSIVENESS
+; ============================================================
+
+; Use custom visual effects configuration, basically enable the settings below it, such
+; as UserPreferencesMask, MinAnimate, etc
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects]
+"VisualFXSetting"=dword:00000003
+
+; Disable animations and unnecessary visual effects.
+; Reduce menu opening delay.
+[HKEY_CURRENT_USER\Control Panel\Desktop]
+"UserPreferencesMask"=hex:90,12,07,80,10,00,00,00
+"DragFullWindows"="0"
+"FontSmoothing"="2"
+"MenuShowDelay"="0"
+
+; Disable minimize / maximize animations.
+[HKEY_CURRENT_USER\Control Panel\Desktop\WindowMetrics]
+"MinAnimate"="0"
+
+; Disable taskbar animations.
+; Show thumbnails instead of icons in Explorer.
+; Disable translucent selection rectangles.
+; Disable desktop icon label shadows.
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced]
+"TaskbarAnimations"=dword:00000000
+"IconsOnly"=dword:00000000
+"ListviewAlphaSelect"=dword:00000000
+"ListviewShadow"=dword:00000000
+
+; Disable Aero Peek.
+; Do not persist taskbar thumbnail cache.
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\DWM]
+"EnableAeroPeek"=dword:00000000
+"AlwaysHibernateThumbnails"=dword:00000000
+
+; Disable transparency effects.
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize]
+"EnableTransparency"=dword:00000000
