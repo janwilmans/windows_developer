@@ -13,8 +13,4 @@ done:
 - never suspend while charging (windows_11_hmi_dev_ui_tweaks.reg)
 - do nothing on lid close when plugged in (windows_11_hmi_dev_ui_tweaks.reg)
 - disable 'send diagnostics' / telemetry (windows_11_hmi_dev_disable_telemetry.reg)
-
-todo:
-- remove spy features
-- install brave
-- disable or uninstall onedrive
+- install brave (windows_11_install_brave.ps1)
