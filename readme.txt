@@ -12,6 +12,7 @@ done:
     Needs a script that sets IsPromoted=1 on every subkey, re-run for new apps.
 - never suspend while charging (windows_11_hmi_dev_ui_tweaks.reg)
 - do nothing on lid close when plugged in (windows_11_hmi_dev_ui_tweaks.reg)
+- disable 'send diagnostics' / telemetry (windows_11_hmi_dev_disable_telemetry.reg)
 
 todo:
 - remove spy features

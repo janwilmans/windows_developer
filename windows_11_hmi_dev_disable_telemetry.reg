@@ -1,0 +1,44 @@
+Windows Registry Editor Version 5.00
+
+; ============================================================
+; Windows 11 - Developer workstation / HMI configuration
+; DISABLE DIAGNOSTICS / TELEMETRY
+; ============================================================
+;
+; Import as Administrator. Reboot after applying (service changes).
+; Recall is disabled in windows_11_hmi_dev_disable_ai.reg.
+; Error reporting is disabled in windows_11_hmi_dev_ui_tweaks.reg.
+;
+; ============================================================
+
+; Diagnostic data level: 0 = off (Security).
+; Only Enterprise/Education/Server honour 0; Pro and Home clamp it to
+; 1 (Required), which is the lowest those editions allow. The DiagTrack
+; service below stops the upload on all editions.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DataCollection]
+"AllowTelemetry"=dword:00000000
+"MaxTelemetryAllowed"=dword:00000000
+"AllowDeviceNameInTelemetry"=dword:00000000
+"LimitDiagnosticLogCollection"=dword:00000001
+"LimitDumpCollection"=dword:00000001
+; No "give us feedback" prompts
+"DoNotShowFeedbackNotifications"=dword:00000001
+
+; Connected User Experiences and Telemetry service: disabled.
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DiagTrack]
+"Start"=dword:00000004
+
+; Don't use diagnostic data for tailored tips, ads and recommendations.
+[HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\CloudContent]
+"DisableTailoredExperiencesWithDiagnosticData"=dword:00000001
+
+; Don't send inking and typing data ("Improve inking & typing").
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\InputPersonalization]
+"AllowInputPersonalization"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\TextInput]
+"AllowLinguisticDataCollection"=dword:00000000
+
+; Feedback frequency: never.
+[HKEY_CURRENT_USER\Software\Microsoft\Siuf\Rules]
+"NumberOfSIUFInPeriod"=dword:00000000
