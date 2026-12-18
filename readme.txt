@@ -1,6 +1,3 @@
-hmi_dev.reg:
-- show file extensions
-
 done:
 
 - windows menu to the right lower corner
@@ -8,13 +5,14 @@ done:
 - remove copilot (windows_11_remove_copilot.ps1 + windows_11_hmi_dev_disable_ai.reg)
 - disable recall (windows_11_hmi_dev_disable_ai.reg)
 - disable edge, kept installed (windows_11_hmi_dev_disable_edge.reg)
+- show all tray icons
+  + not in the .reg files: EnableAutoTray is ignored since Windows 11 22H2,
+    which stores a per-icon IsPromoted flag under
+    HKCU\Control Panel\NotifyIconSettings\<id> with machine-specific ids.
+    Needs a script that sets IsPromoted=1 on every subkey, re-run for new apps.
 
 todo:
-
-- Performance mode
-  + sleep after 1 hour on battery
   + never suspend while charging
 - remove spy features
-- show all tray icons
 - install brave
 - disable or uninstall onedrive
