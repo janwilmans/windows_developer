@@ -60,6 +60,25 @@ Windows Registry Editor Version 5.00
 "SearchboxTaskbarMode"=dword:00000000
 
 ; ============================================================
+; POWER
+; ============================================================
+
+; Never sleep or hibernate while plugged in (AC); battery is unaffected.
+; Set as policy, so it applies to every power plan and the
+; corresponding settings are locked (greyed out) in Settings.
+; Sleep after (AC) = never.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Power\PowerSettings\29f6c1db-86da-48c5-9fdb-f2b67b1f44da]
+"ACSettingIndex"=dword:00000000
+
+; Hibernate after (AC) = never.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Power\PowerSettings\9d7815a6-7ee4-497e-8888-515a05f02364]
+"ACSettingIndex"=dword:00000000
+
+; Lid close action (AC) = do nothing (0=nothing, 1=sleep, 2=hibernate, 3=shut down).
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Power\PowerSettings\5ca83367-6e45-459f-a27b-476b1d01c936]
+"ACSettingIndex"=dword:00000000
+
+; ============================================================
 ; VISUAL EFFECTS AND HMI RESPONSIVENESS
 ; ============================================================
 

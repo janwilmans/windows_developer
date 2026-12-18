@@ -10,9 +10,10 @@ done:
     which stores a per-icon IsPromoted flag under
     HKCU\Control Panel\NotifyIconSettings\<id> with machine-specific ids.
     Needs a script that sets IsPromoted=1 on every subkey, re-run for new apps.
+- never suspend while charging (windows_11_hmi_dev_ui_tweaks.reg)
+- do nothing on lid close when plugged in (windows_11_hmi_dev_ui_tweaks.reg)
 
 todo:
-  + never suspend while charging
 - remove spy features
 - install brave
 - disable or uninstall onedrive
