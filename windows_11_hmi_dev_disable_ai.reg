@@ -1,0 +1,43 @@
+Windows Registry Editor Version 5.00
+
+; ============================================================
+; Windows 11 - Developer workstation / HMI configuration
+; DISABLE COPILOT AND AI FEATURES
+; ============================================================
+; Policies only: this does not uninstall the Copilot app.
+; Run windows_11_remove_copilot.ps1 (as admin) for that.
+; Sign out/in (or restart explorer) for taskbar changes.
+
+; Hide the Copilot taskbar button
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced]
+"ShowCopilotButton"=dword:00000000
+
+; Legacy "Turn off Windows Copilot" policy (pre-24H2, harmless on newer builds)
+[HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\WindowsCopilot]
+"TurnOffWindowsCopilot"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot]
+"TurnOffWindowsCopilot"=dword:00000001
+
+; WindowsAI policies: remove Copilot app (Pro/Ent/Edu, conditional),
+; disable Recall snapshots and Click to Do
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsAI]
+"RemoveMicrosoftCopilotApp"=dword:00000001
+"DisableAIDataAnalysis"=dword:00000001
+"AllowRecallEnablement"=dword:00000000
+"DisableClickToDo"=dword:00000001
+
+; Notepad AI features
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\WindowsNotepad]
+"DisableAIFeatures"=dword:00000001
+
+; Paint AI features
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint]
+"DisableCocreator"=dword:00000001
+"DisableGenerativeFill"=dword:00000001
+"DisableImageCreator"=dword:00000001
+
+; Edge Copilot sidebar (only relevant while Edge is installed)
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"HubsSidebarEnabled"=dword:00000000
+"CopilotCDPPageContext"=dword:00000000
